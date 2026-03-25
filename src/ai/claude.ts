@@ -1,0 +1,5 @@
+import Anthropic from '@anthropic-ai/sdk';
+import { config } from '../config/env';
+import { ClaudePreFill } from '../types/index';
+const client = new Anthropic({ apiKey: config.anthropic.apiKey });
+export async function extractDecisionFromThread(messages: string[]): Promise<ClaudePreFill> { const threadText = messages.join('\n'); const response = await client.messages.create({ model: 'claude-3-5-haiku-20241022', max_tokens: 500, messages: [{ role: 'user', content: `Extract decision: title, context, alternatives, category (infrastructure|people|product|finance|security|process). Return JSON only.\n\n${threadText}` }] }); try { const text = response.content[0].type === 'text' ? response.content[0].text : '{}'; const parsed = JSON.parse(text); return { title: parsed.title || 'Decision', context: parsed.context || '', alternatives: parsed.alternatives || '', category: parsed.category || 'infrastructure' }; } catch { return { title: 'Decision', context: '', alternatives: '', category: 'infrastructure' }; } }

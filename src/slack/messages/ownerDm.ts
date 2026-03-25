@@ -1,0 +1,1 @@
+export const ownerDmMessage = { blocks: [{ type: 'section', text: { type: 'mrkdwn', text: '📋 New Decision Logged' } }, { type: 'section', text: { type: 'mrkdwn', text: '*Title:* {title}\n*Owners:* {owners}\n*Review Date:* {review_date}' } }] };

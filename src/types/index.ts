@@ -1,0 +1,5 @@
+export type Category = 'infrastructure' | 'people' | 'product' | 'finance' | 'security' | 'process';
+export type Status = 'active' | 'archived';
+export interface Decision { id: string; title: string; context: string; alternatives?: string; category: Category; owners: string[]; review_date?: string; status: Status; source_channel: string; source_message_ts: string; workspace_id: string; logged_by: string; created_at: string; updated_at: string; }
+export interface CreateDecisionInput { title: string; context: string; alternatives?: string; category: Category; owners: string[]; review_date?: string; source_channel: string; source_message_ts: string; workspace_id: string; logged_by: string; }
+export interface ClaudePreFill { title: string; context: string; alternatives: string; category: Category; }

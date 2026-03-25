@@ -1,0 +1,1 @@
+export const threadConfirmationMessage = { blocks: [{ type: 'section', text: { type: 'mrkdwn', text: '✅ Decision logged successfully!' } }, { type: 'section', text: { type: 'mrkdwn', text: '*Title:* {title}\n*Category:* {category}\n*Status:* Active' } }] };
